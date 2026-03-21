@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy, SimpleChanges } from '@angular/core';
 import { CONFIG, getCDStr } from '../helpers/config';
-import { log } from '../helpers/log.helper';
+import { log, log3 } from '../helpers/log.helper';
 const cd = CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
 const cdStr = getCDStr(cd);
 @Component({
@@ -72,7 +72,7 @@ export class Child2HoangComponent implements OnChanges, OnInit, DoCheck, AfterCo
 
   check() {
     if (CONFIG.check) {
-      log(`${this.name}[${cdStr}]: check()!!!`, 2, '#75abf6');
+      log3(this.name, 'check view!!! ☢️', 2, cdStr, '#75abf6');
     }
     return '';
   }

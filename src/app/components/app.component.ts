@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy, SimpleChanges } from '@angular/core';
-import { CONFIG, getCDStr } from '../helpers/config';
-import { log } from '../helpers/log.helper';
+import { CONFIG, getCDStr, getFullCDStr } from '../helpers/config';
+import { log, log3 } from '../helpers/log.helper';
 
 const cd = CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
 const cdStr = getCDStr(cd);
+const cdFullStr = getFullCDStr(cd);
+
 @Component({
   selector: 'app-root',
   template: `
@@ -21,9 +23,9 @@ const cdStr = getCDStr(cd);
         <div class="col" style="background-color: #f7b3b3;">
           <app-child1></app-child1>
         </div>
-        <div class="col" style="background-color: #b9b7ff;">
+        <!-- <div class="col" style="background-color: #b9b7ff;">
           <app-child2></app-child2>
-        </div>
+        </div> -->
       </div>
     </div>
   `,
@@ -38,56 +40,56 @@ export class AppComponent implements OnChanges, OnInit, DoCheck, AfterContentIni
 
   ngOnChanges(changes: SimpleChanges) {
     if (CONFIG.ngOnChanges) {
-      log(`App[${cdStr}]: ngOnChanges()`, 0);
+      log3('App', 'ngOnChanges()', 0, cdStr);
       log(JSON.stringify(changes), 0);
     }
   }
 
   ngOnInit() {
     if (CONFIG.ngOnInit) {
-      log(`App[${cdStr}]: ngOnInit()`, 0);
+      log3('App', 'ngOnInit()', 0, cdStr);
     }
   }
 
   ngDoCheck() {
     if (CONFIG.ngDoCheck) {
-      log(`App[${cdStr}]: ngDoCheck()`, 0);
+      log3('App', 'ngDoCheck()', 0, cdStr);
     }
   }
 
   ngAfterContentInit() {
     if (CONFIG.ngAfterContentInit) {
-      log(`App[${cdStr}]: ngAfterContentInit()`, 0);
+      log3('App', 'ngAfterContentInit()', 0, cdStr);
     }
   }
 
   ngAfterContentChecked() {
     if (CONFIG.ngAfterContentChecked) {
-      log(`App[${cdStr}]: ngAfterContentChecked()`, 0);
+      log3('App', 'ngAfterContentChecked()', 0, cdStr);
     }
   }
 
   ngAfterViewInit() {
     if (CONFIG.ngAfterViewInit) {
-      log(`App[${cdStr}]: ngAfterViewInit()`, 0);
+      log3('App', 'ngAfterViewInit()', 0, cdStr);
     }
   }
 
   ngAfterViewChecked() {
     if (CONFIG.ngAfterViewChecked) {
-      log(`App[${cdStr}]: ngAfterViewChecked()`, 0);
+      log3('App', 'ngAfterViewChecked()', 0, cdStr);
     }
   }
 
   ngOnDestroy() {
     if (CONFIG.ngOnDestroy) {
-      log(`App[${cdStr}]: ngOnDestroy()`, 0);
+      log3('App', 'ngOnDestroy()', 0, cdStr);
     }
   }
 
   handleClick() {
     this.increment++;
-    log(`App[${cdStr}]: clicked`, 0);
+    log(`App${cdFullStr}: clicked`, 0);
 
     this.couter++;
 
@@ -100,7 +102,7 @@ export class AppComponent implements OnChanges, OnInit, DoCheck, AfterContentIni
   
   check() {
     if (CONFIG.check) {
-      log(`App[${cdStr}]: check()!!!`, 0);
+      log3('App', 'check view!!! ☢️', 0, cdStr);
     }
     return '';
   }

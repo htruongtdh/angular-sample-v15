@@ -5,18 +5,23 @@ export const CONFIG: any = {
 
   // Lifecycle hook logging toggles
   ngOnChanges: true,
-  ngOnInit: true,
+//   ngOnInit: true,
   ngDoCheck: true,
-  ngAfterContentInit: true,
-  ngAfterContentChecked: true,
-  ngAfterViewInit: true,
+//   ngAfterContentInit: true,
+//   ngAfterContentChecked: true,
+//   ngAfterViewInit: true,
   ngAfterViewChecked: true,
-  ngOnDestroy: true,
+//   ngOnDestroy: true,
 
   // check() method logging toggle
-//   check: true,
+  check: true,
 };
 
 export function getCDStr(cd: ChangeDetectionStrategy): string {
   return cd == ChangeDetectionStrategy.Default ? '' : ChangeDetectionStrategy[cd];
+}
+
+export function getFullCDStr(cd: ChangeDetectionStrategy): string {
+  const cdStr = getCDStr(cd);
+  return cdStr ? `[${cdStr}]` : '';
 }

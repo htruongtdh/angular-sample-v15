@@ -1,14 +1,16 @@
 import { ChangeDetectionStrategy, Component, OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy, SimpleChanges } from '@angular/core';
 import { CONFIG, getCDStr } from '../helpers/config';
-import { log } from '../helpers/log.helper';
+import { log, log3 } from '../helpers/log.helper';
 const cd = CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
 const cdStr = getCDStr(cd);
 @Component({
   selector: 'app-child1-huy',
   template: `
     <div class="alert alert-warning">
-      <h2>Child 1: Sub 1</h2>
+      <h2>Child 1: HUY</h2>
       <button class="btn btn-primary" (click)="handleClick()">Test</button>
+      <hr>
+      <app-child1-huy-suba></app-child1-huy-suba>
     </div>
     {{check()}}
   `,
@@ -19,60 +21,60 @@ export class Child1HuyComponent implements OnChanges, OnInit, DoCheck, AfterCont
 
   ngOnChanges(changes: SimpleChanges) {
     if (CONFIG.ngOnChanges) {
-      log(`${this.name}[${cdStr}]: ngOnChanges()`, 2, '#78af5c');
-      log(JSON.stringify(changes), 2, '#78af5c');
+      log3(this.name, 'ngOnChanges()', 2, cdStr, '#7745c8');
+      log(JSON.stringify(changes), 2, '#7745c8');
     }
   }
 
   ngOnInit() {
     if (CONFIG.ngOnInit) {
-      log(`${this.name}[${cdStr}]: ngOnInit()`, 2, '#78af5c');
+      log3(this.name, 'ngOnInit()', 2, cdStr, '#7745c8');
     }
   }
 
   ngDoCheck() {
     if (CONFIG.ngDoCheck) {
-      log(`${this.name}[${cdStr}]: ngDoCheck()`, 2, '#78af5c');
+      log3(this.name, 'ngDoCheck()', 2, cdStr, '#7745c8');
     }
   }
 
   ngAfterContentInit() {
     if (CONFIG.ngAfterContentInit) {
-      log(`${this.name}[${cdStr}]: ngAfterContentInit()`, 2, '#78af5c');
+      log3(this.name, 'ngAfterContentInit()', 2, cdStr, '#7745c8');
     }
   }
 
   ngAfterContentChecked() {
     if (CONFIG.ngAfterContentChecked) {
-      log(`${this.name}[${cdStr}]: ngAfterContentChecked()`, 2, '#78af5c');
+      log3(this.name, 'ngAfterContentChecked()', 2, cdStr, '#7745c8');
     }
   }
 
   ngAfterViewInit() {
     if (CONFIG.ngAfterViewInit) {
-      log(`${this.name}[${cdStr}]: ngAfterViewInit()`, 2, '#78af5c');
+      log3(this.name, 'ngAfterViewInit()', 2, cdStr, '#7745c8');
     }
   }
 
   ngAfterViewChecked() {
     if (CONFIG.ngAfterViewChecked) {
-      log(`${this.name}[${cdStr}]: ngAfterViewChecked()`, 2, '#78af5c');
+      log3(this.name, 'ngAfterViewChecked()', 2, cdStr, '#7745c8');
     }
   }
 
   ngOnDestroy() {
     if (CONFIG.ngOnDestroy) {
-      log(`${this.name}[${cdStr}]: ngOnDestroy()`, 2, '#78af5c');
+      log3(this.name, 'ngOnDestroy()', 2, cdStr, '#7745c8');
     }
   }
 
   handleClick() {
-    log(`${this.name}[${cdStr}]: clicked`, 2, '#78af5c');
+    log3(this.name, 'clicked', 2, cdStr, '#7745c8');
   }
 
   check() {
     if (CONFIG.check) {
-      log(`${this.name}[${cdStr}]: check()!!!`, 2, '#78af5c');
+      log3(this.name, 'check view!!! ☢️', 2, cdStr, '#7745c8');
     }
     return '';
   }

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy, SimpleChanges } from '@angular/core';
 import { CONFIG, getCDStr } from '../helpers/config';
-import { log } from '../helpers/log.helper';
+import { log, log3 } from '../helpers/log.helper';
 const cd = CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
 const cdStr = getCDStr(cd);
 
@@ -31,50 +31,50 @@ export class UserComponent implements OnChanges, OnInit, DoCheck, AfterContentIn
 
   ngOnChanges(changes: SimpleChanges) {
     if (CONFIG.ngOnChanges) {
-      log(`${this.name}[${cdStr}]: ngOnChanges()`, 1, '#fa8c16');
+      log3(this.name, 'ngOnChanges()', 1, cdStr, '#fa8c16');
       log(JSON.stringify(changes), 1, '#fa8c16');
     }
   }
 
   ngOnInit() {
     if (CONFIG.ngOnInit) {
-      log(`${this.name}[${cdStr}]: ngOnInit()`, 1, '#fa8c16');
+      log3(this.name, 'ngOnInit()', 1, cdStr, '#fa8c16');
     }
   }
 
   ngDoCheck() {
     if (CONFIG.ngDoCheck) {
-      log(`${this.name}[${cdStr}]: ngDoCheck()`, 1, '#fa8c16');
+      log3(this.name, 'ngDoCheck()', 1, cdStr, '#fa8c16');
     }
   }
 
   ngAfterContentInit() {
     if (CONFIG.ngAfterContentInit) {
-      log(`${this.name}[${cdStr}]: ngAfterContentInit()`, 1, '#fa8c16');
+      log3(this.name, 'ngAfterContentInit()', 1, cdStr, '#fa8c16');
     }
   }
 
   ngAfterContentChecked() {
     if (CONFIG.ngAfterContentChecked) {
-      log(`${this.name}[${cdStr}]: ngAfterContentChecked()`, 1, '#fa8c16');
+      log3(this.name, 'ngAfterContentChecked()', 1, cdStr, '#fa8c16');
     }
   }
 
   ngAfterViewInit() {
     if (CONFIG.ngAfterViewInit) {
-      log(`${this.name}[${cdStr}]: ngAfterViewInit()`, 1, '#fa8c16');
+      log3(this.name, 'ngAfterViewInit()', 1, cdStr, '#fa8c16');
     }
   }
 
   ngAfterViewChecked() {
     if (CONFIG.ngAfterViewChecked) {
-      log(`${this.name}[${cdStr}]: ngAfterViewChecked()`, 1, '#fa8c16');
+      log3(this.name, 'ngAfterViewChecked()', 1, cdStr, '#fa8c16');
     }
   }
 
   ngOnDestroy() {
     if (CONFIG.ngOnDestroy) {
-      log(`${this.name}[${cdStr}]: ngOnDestroy()`, 1, '#fa8c16');
+      log3(this.name, 'ngOnDestroy()', 1, cdStr, '#fa8c16');
     }
   }
 
@@ -93,7 +93,7 @@ export class UserComponent implements OnChanges, OnInit, DoCheck, AfterContentIn
 
   check() {
     if (CONFIG.check) {
-      log(`${this.name}[${cdStr}]: check()!!!`, 1, '#fa8c16');
+      log3(this.name, 'check view!!! ☢️', 1, cdStr, '#fa8c16');
     }
     return '';
   }
