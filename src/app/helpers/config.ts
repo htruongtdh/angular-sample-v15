@@ -1,6 +1,22 @@
 import { ChangeDetectionStrategy } from "@angular/core";
 
 export const CONFIG: any = {
-    // ngDoCheck: true,
-    forceStrategy: ChangeDetectionStrategy.Default,
+  forceStrategy: ChangeDetectionStrategy.Default,
+
+  // Lifecycle hook logging toggles
+  ngOnChanges: true,
+  ngOnInit: true,
+  ngDoCheck: true,
+  ngAfterContentInit: true,
+  ngAfterContentChecked: true,
+  ngAfterViewInit: true,
+  ngAfterViewChecked: true,
+  ngOnDestroy: true,
+
+  // check() method logging toggle
+  check: true,
+};
+
+export function getCDStr(cd: ChangeDetectionStrategy): string {
+  return cd == ChangeDetectionStrategy.Default ? '' : ChangeDetectionStrategy[cd];
 }

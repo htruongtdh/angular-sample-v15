@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input } from '@angular/core';
-import { CONFIG } from '../helpers/config';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, Input, OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy, SimpleChanges } from '@angular/core';
+import { CONFIG, getCDStr } from '../helpers/config';
 import { log } from '../helpers/log.helper';
 const cd = CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
-const cdStr = ChangeDetectionStrategy[cd];
+const cdStr = getCDStr(cd);
 
 @Component({
   selector: 'app-user',
@@ -19,7 +19,7 @@ const cdStr = ChangeDetectionStrategy[cd];
   // styles: [`:host { display: block; padding: 10px;; background-color: #75da89;}`],
   changeDetection: cd,
 })
-export class UserComponent {
+export class UserComponent implements OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy {
   name = 'User';
   // @Input() increment = 0;
   couter = 0;
@@ -28,6 +28,55 @@ export class UserComponent {
   user = { name: 'Huy', age: 30, email: 'huy@gmail.com', balance: 122342342.32 };
 
   constructor(private cdRef: ChangeDetectorRef) { }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (CONFIG.ngOnChanges) {
+      log(`${this.name}[${cdStr}]: ngOnChanges()`, 1, '#fa8c16');
+      log(JSON.stringify(changes), 1, '#fa8c16');
+    }
+  }
+
+  ngOnInit() {
+    if (CONFIG.ngOnInit) {
+      log(`${this.name}[${cdStr}]: ngOnInit()`, 1, '#fa8c16');
+    }
+  }
+
+  ngDoCheck() {
+    if (CONFIG.ngDoCheck) {
+      log(`${this.name}[${cdStr}]: ngDoCheck()`, 1, '#fa8c16');
+    }
+  }
+
+  ngAfterContentInit() {
+    if (CONFIG.ngAfterContentInit) {
+      log(`${this.name}[${cdStr}]: ngAfterContentInit()`, 1, '#fa8c16');
+    }
+  }
+
+  ngAfterContentChecked() {
+    if (CONFIG.ngAfterContentChecked) {
+      log(`${this.name}[${cdStr}]: ngAfterContentChecked()`, 1, '#fa8c16');
+    }
+  }
+
+  ngAfterViewInit() {
+    if (CONFIG.ngAfterViewInit) {
+      log(`${this.name}[${cdStr}]: ngAfterViewInit()`, 1, '#fa8c16');
+    }
+  }
+
+  ngAfterViewChecked() {
+    if (CONFIG.ngAfterViewChecked) {
+      log(`${this.name}[${cdStr}]: ngAfterViewChecked()`, 1, '#fa8c16');
+    }
+  }
+
+  ngOnDestroy() {
+    if (CONFIG.ngOnDestroy) {
+      log(`${this.name}[${cdStr}]: ngOnDestroy()`, 1, '#fa8c16');
+    }
+  }
 
   handleClick() {
     log(`${this.name}[${cdStr}]: clicked`, 1, '#fa8c16');
@@ -42,16 +91,12 @@ export class UserComponent {
     }, 1000);
   }
 
-  ngDoCheck() { 
-    if (CONFIG.ngDoCheck) {
-      log(`${this.name}[${cdStr}]: ngDoCheck()`, 1, '#fa8c16');
-    }
-  }
-
   check() {
-    log(`${this.name}[${cdStr}]: check()!!!`, 1, '#fa8c16');
+    if (CONFIG.check) {
+      log(`${this.name}[${cdStr}]: check()!!!`, 1, '#fa8c16');
+    }
+    return '';
   }
-
 
   transformNumber(value: number | string | null | undefined,
     decimalPlaces: number = 2): string {
