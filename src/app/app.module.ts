@@ -11,6 +11,7 @@ import { Child3Component } from './components/child3.component';
 import { Child1HuyComponent } from './components/child1-huy.component';
 import { Child2HoangComponent } from './components/child2-hoang.component';
 import { Child1HuySubAComponent } from './components/child1-huy-suba.component';
+import { Child2TableComponent } from './components/child2-table.component';
 
 @NgModule({
   declarations: [
@@ -22,6 +23,7 @@ import { Child1HuySubAComponent } from './components/child1-huy-suba.component';
     Child1HuyComponent,
     Child2HoangComponent,
     Child1HuySubAComponent,
+    Child2TableComponent,
     NumberFormatPipe,
   ],
   imports: [

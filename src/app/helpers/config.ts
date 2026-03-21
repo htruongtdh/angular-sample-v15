@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy } from "@angular/core";
 
 export const CONFIG: any = {
-  forceStrategy: ChangeDetectionStrategy.Default,
+  forceStrategy: ChangeDetectionStrategy.OnPush,
 
   // Lifecycle hook logging toggles
   ngOnChanges: true,

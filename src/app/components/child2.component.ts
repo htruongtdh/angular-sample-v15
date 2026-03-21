@@ -3,7 +3,8 @@ import { DATA } from '../helpers/fakeData';
 import { CONFIG, getCDStr } from '../helpers/config';
 import { log, log3 } from '../helpers/log.helper';
 
-const cd = ChangeDetectionStrategy.OnPush; // CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
+const cd = CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
+// const cd = ChangeDetectionStrategy.OnPush;
 const cdStr = getCDStr(cd);
 
 @Component({
@@ -14,29 +15,8 @@ const cdStr = getCDStr(cd);
     <hr>
     <app-child2-hoang></app-child2-hoang>
     <hr>
-    <div style="
-      overflow-y: scroll;
-      max-height: 125px;
-      background: #ddd;">
-      <table class="table table-bordered">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Age</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let item of data">
-            <td>{{ item.id }}</td>
-            <td>{{ item.name }}</td>
-            <td>{{ item.email }}</td>
-            <td>{{ item.age }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <app-child2-table></app-child2-table>
+
     {{check()}}
   `,
   // styles: [`:host { display: block; padding: 10px; background-color: #b9b7ff;}`],
