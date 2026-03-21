@@ -7,11 +7,11 @@ export const CONFIG: any = {
   ngOnChanges: true,
 //   ngOnInit: true,
   ngDoCheck: true,
-//   ngAfterContentInit: true,
-//   ngAfterContentChecked: true,
-//   ngAfterViewInit: true,
+  ngAfterContentInit: true,
+  ngAfterContentChecked: true,
+  ngAfterViewInit: true,
   ngAfterViewChecked: true,
-//   ngOnDestroy: true,
+  ngOnDestroy: true,
 
   // check() method logging toggle
   check: true,

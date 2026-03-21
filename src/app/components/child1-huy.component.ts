@@ -74,7 +74,7 @@ export class Child1HuyComponent implements OnChanges, OnInit, DoCheck, AfterCont
 
   check() {
     if (CONFIG.check) {
-      log3(this.name, 'check view!!! ☢️', 2, cdStr, '#7745c8');
+      log3(this.name, 'Done update binding!!! ☢️', 2, cdStr, '#7745c8');
     }
     return '';
   }

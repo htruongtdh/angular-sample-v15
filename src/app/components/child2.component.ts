@@ -3,7 +3,7 @@ import { DATA } from '../helpers/fakeData';
 import { CONFIG, getCDStr } from '../helpers/config';
 import { log, log3 } from '../helpers/log.helper';
 
-const cd = CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
+const cd = ChangeDetectionStrategy.OnPush; // CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
 const cdStr = getCDStr(cd);
 
 @Component({
@@ -103,7 +103,7 @@ export class Child2Component implements OnChanges, OnInit, DoCheck, AfterContent
 
   check() {
     if (CONFIG.check) {
-      log3(this.name, 'check view!!! ☢️', 1, cdStr, '#1677ff');
+      log3(this.name, 'Done update binding!!! ☢️', 1, cdStr, '#1677ff');
     }
     return '';
   }

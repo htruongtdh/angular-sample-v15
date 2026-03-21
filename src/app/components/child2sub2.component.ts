@@ -72,7 +72,7 @@ export class Child2Sub1Component implements OnChanges, OnInit, DoCheck, AfterCon
 
   check() {
     if (CONFIG.check) {
-      log3(this.name, 'check view!!! ☢️', 2, cdStr, '#75abf6'); 
+      log3(this.name, 'Done update binding!!! ☢️', 2, cdStr, '#75abf6'); 
     }
     return '';
   }

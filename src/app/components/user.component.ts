@@ -93,7 +93,7 @@ export class UserComponent implements OnChanges, OnInit, DoCheck, AfterContentIn
 
   check() {
     if (CONFIG.check) {
-      log3(this.name, 'check view!!! ☢️', 1, cdStr, '#fa8c16');
+      log3(this.name, 'Done update binding!!! ☢️', 1, cdStr, '#fa8c16');
     }
     return '';
   }

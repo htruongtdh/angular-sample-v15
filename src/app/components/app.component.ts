@@ -17,15 +17,19 @@ const cdFullStr = getFullCDStr(cd);
 
     <div class="container">
       <div class="row">
-        <!-- <div class="col" style="background-color: #75da89;">
-          <app-user></app-user>
-        </div> -->
-        <div class="col" style="background-color: #f7b3b3;">
-          <app-child1></app-child1>
-        </div>
         <!-- <div class="col" style="background-color: #b9b7ff;">
-          <app-child2></app-child2>
+          <app-child3></app-child3>
+        </div>  -->
+
+        <div class="col" style="background-color: #75da89;">
+          <app-user></app-user>
+        </div>
+        <!-- <div class="col" style="background-color: #f7b3b3;">
+          <app-child1></app-child1>
         </div> -->
+        <div class="col" style="background-color: #b9b7ff;">
+          <app-child2></app-child2>
+        </div>
       </div>
     </div>
   `,
@@ -37,6 +41,10 @@ export class AppComponent implements OnChanges, OnInit, DoCheck, AfterContentIni
   increment = 0;
   asyncCouter = 0;
   couter = 0;
+
+  constructor() {
+    console.log('APP CONSTRUCTOR');
+   }
 
   ngOnChanges(changes: SimpleChanges) {
     if (CONFIG.ngOnChanges) {
@@ -102,7 +110,7 @@ export class AppComponent implements OnChanges, OnInit, DoCheck, AfterContentIni
   
   check() {
     if (CONFIG.check) {
-      log3('App', 'check view!!! ☢️', 0, cdStr);
+      log3('App', 'Done update binding!!! ☢️', 0, cdStr);
     }
     return '';
   }
