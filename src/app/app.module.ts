@@ -8,8 +8,8 @@ import { Child2Component } from './components/child2.component';
 import { UserComponent } from './components/user.component';
 import { NumberFormatPipe } from './helpers/number-format.pipe';
 import { Child3Component } from './components/child3.component';
-import { Child1Sub1Component } from './components/child1sub1.component';
-import { Child2Sub1Component } from './components/child2sub2.component';
+import { Child1HuyComponent } from './components/child1-huy.component';
+import { Child2HoangComponent } from './components/child2-hoang.component';
 
 @NgModule({
   declarations: [
@@ -18,8 +18,8 @@ import { Child2Sub1Component } from './components/child2sub2.component';
     Child1Component,
     Child2Component,
     Child3Component,
-    Child1Sub1Component,
-    Child2Sub1Component,
+    Child1HuyComponent,
+    Child2HoangComponent,
     NumberFormatPipe,
   ],
   imports: [

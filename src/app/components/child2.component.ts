@@ -12,7 +12,7 @@ const cdStr = getCDStr(cd);
     <h2>Child 2: Static List</h2>
     <button class="btn btn-primary" (click)="handleClick()">Test</button>
     <hr>
-    <app-child2-sub1></app-child2-sub1>
+    <app-child2-hoang></app-child2-hoang>
     <hr>
     <div style="
       overflow-y: scroll;

@@ -9,7 +9,7 @@ const cdStr = getCDStr(cd);
     <h2>Child 1</h2>
     <button class="btn btn-primary" (click)="handleClick()">Test</button>
     <hr>
-    <app-child1-sub1></app-child1-sub1>
+    <app-child1-huy></app-child1-huy>
     {{check()}}
   `,
   // styles: [`:host { display: block; padding: 10px;; background-color: #f7b3b3;}`],
