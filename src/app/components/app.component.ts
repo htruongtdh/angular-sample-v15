@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy, SimpleChanges, ChangeDetectorRef } from '@angular/core';
 import { CONFIG, getCDStr, getFullCDStr } from '../helpers/config';
 import { log, log3 } from '../helpers/log.helper';
 
-const cd = CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
-// const cd = ChangeDetectionStrategy.Default;
+// const cd = CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
+const cd = ChangeDetectionStrategy.OnPush;
 
 const cdStr = getCDStr(cd);
 const cdFullStr = getFullCDStr(cd);
@@ -11,7 +11,7 @@ const cdFullStr = getFullCDStr(cd);
 @Component({
   selector: 'app-root',
   template: `
-    {{check()}}
+    {{check()}} 
 
     <h1>Hello, World! {{timeoutCounter}}</h1>
     <button class="btn btn-secondary" (click)="handleClick()" [disabled]="loading">
@@ -46,9 +46,7 @@ export class AppComponent implements OnChanges, OnInit, DoCheck, AfterContentIni
   timeoutCounter = 0;
   loading = false;
 
-  constructor() {
-    console.log('APP CONSTRUCTOR');
-   }
+  constructor(private cdRef: ChangeDetectorRef) { }
 
   ngOnChanges(changes: SimpleChanges) {
     if (CONFIG.ngOnChanges) {
@@ -103,15 +101,14 @@ export class AppComponent implements OnChanges, OnInit, DoCheck, AfterContentIni
     this.increment++;
     log(`App${cdFullStr}: clicked`, 0);
 
-    // this.loading = true;
+    this.loading = true;
 
-    // setTimeout(() => {
-    //   console.log('\n======================================================================================================================================================================================\n\n\n');
-    //   console.log(`%cApp[${cdStr}]: setTimeout callback`, 'font-weight: bold;');
-    //   this.timeoutCounter++;
-    //   this.loading = false;
-    //   // this.cdRef.markForCheck();
-    // }, 1000);
+    setTimeout(() => {
+      console.log(`%cApp[${cdStr}]: setTimeout callback triggered`, 'font-weight: bold;');
+      this.timeoutCounter++;
+      this.loading = false;
+      this.cdRef.markForCheck();
+    }, 1000);
   }
   
   check() {

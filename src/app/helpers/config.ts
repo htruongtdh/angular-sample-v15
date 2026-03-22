@@ -14,7 +14,7 @@ export const CONFIG: any = {
   // ngOnDestroy: true,
 
   // check() method logging toggle
-  check: true,
+  // check: true,
 };
 
 export function getCDStr(cd: ChangeDetectionStrategy): string {

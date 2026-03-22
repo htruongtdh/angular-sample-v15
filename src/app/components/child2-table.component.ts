@@ -112,7 +112,5 @@ export class Child2TableComponent implements OnChanges, OnInit, DoCheck, AfterCo
     return '';
   }
 
-  trackByFn(index: number, item: any): any {
-    return item.id;
-  }
+  trackByFn(index: number, item: any): any { return item.id; }
 }
