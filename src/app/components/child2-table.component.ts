@@ -1,8 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy, SimpleChanges, Input } from '@angular/core';
 import { CONFIG, getCDStr } from '../helpers/config';
 import { log, log3 } from '../helpers/log.helper';
 import { DATA } from '../helpers/fakeData';
 const cd = CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
+// const cd = ChangeDetectionStrategy.Default;
 const cdStr = getCDStr(cd);
 @Component({
   selector: 'app-child2-table',
@@ -42,7 +43,7 @@ const cdStr = getCDStr(cd);
 })
 export class Child2TableComponent implements OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy {
   name = 'Child2_Table';
-  data: any[] = [];
+  @Input() data: any[] = [];
 
   ngOnChanges(changes: SimpleChanges) {
     if (CONFIG.ngOnChanges) {
@@ -96,6 +97,12 @@ export class Child2TableComponent implements OnChanges, OnInit, DoCheck, AfterCo
 
   handleClick() {
     log(`${this.name}[${cdStr}]: clicked`, 2, '#75abf6');
+    this.data.push({
+      id: this.data.length + 1,
+      name: `User ${this.data.length + 1}`,
+      email: `user${this.data.length + 1}@example.com`
+    });
+    // this.data = [...this.data];
   }
 
   check() {

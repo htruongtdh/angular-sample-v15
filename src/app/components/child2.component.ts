@@ -11,11 +11,14 @@ const cdStr = getCDStr(cd);
   selector: 'app-child2',
   template: `
     <h2>Child 2: Static List</h2>
-    <button class="btn btn-primary" (click)="handleClick()">Test</button>
+  <div>
+      <button class="btn btn-primary" (click)="handleClick()">Test</button> |
+      <button class="btn btn-primary" (click)="addItem()">Add Item</button>
+  </div>
     <hr>
     <app-child2-hoang></app-child2-hoang>
     <hr>
-    <app-child2-table></app-child2-table>
+    <app-child2-table [data]="data"></app-child2-table>
 
     {{check()}}
   `,
@@ -23,6 +26,21 @@ const cdStr = getCDStr(cd);
   changeDetection: cd,
 })
 export class Child2Component implements OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy {
+  
+  addItem() {
+    this.data.push({
+      id: this.data.length + 1,
+      name: `User ${this.data.length + 1}`,
+      email: `user${this.data.length + 1}@example.com`
+    });
+
+    // this.data = [...this.data];
+
+    console.log('Added new item:', this.data[this.data.length - 1]);
+
+    // log(`${this.name}[${cdStr}]: Added new item`, 1, '#1677ff');
+  }
+
   name = 'Child2';
   title = 'my-app';
   data: any[] = [];
