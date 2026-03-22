@@ -56,7 +56,7 @@ export class Child2TableComponent implements OnChanges, OnInit, DoCheck, AfterCo
     if (CONFIG.ngOnInit) {
       log3(this.name, 'ngOnInit()', 2, cdStr, '#75abf6');
     }
-    this.data = [...DATA];
+    // this.data = [...DATA];
   }
 
   ngDoCheck() {

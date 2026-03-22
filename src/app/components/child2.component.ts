@@ -26,7 +26,7 @@ const cdStr = getCDStr(cd);
   changeDetection: cd,
 })
 export class Child2Component implements OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy {
-  
+
   addItem() {
     this.data.push({
       id: this.data.length + 1,
@@ -56,7 +56,7 @@ export class Child2Component implements OnChanges, OnInit, DoCheck, AfterContent
     if (CONFIG.ngOnInit) {
       log3(this.name, 'ngOnInit()', 1, cdStr, '#1677ff');
     }
-    this.data = [...DATA];
+    this.data = [DATA[0], DATA[1]];
   }
 
   ngDoCheck() {

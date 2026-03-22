@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy, SimpleChanges } from '@angular/core';
 import { CONFIG, getCDStr } from '../helpers/config';
-import { log, log2, log3 } from '../helpers/log.helper';
+import { log, log3 } from '../helpers/log.helper';
 const cd = CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
 const cdStr = getCDStr(cd);
 @Component({
