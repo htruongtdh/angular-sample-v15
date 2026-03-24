@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy, SimpleChanges, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnChanges, OnInit, DoCheck, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked, OnDestroy, SimpleChanges, Input, ChangeDetectorRef } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { CONFIG, getCDStr } from '../helpers/config';
 import { log, log3 } from '../helpers/log.helper';
 import { DATA } from '../helpers/fakeData';
-const cd = CONFIG.forceStrategy != undefined ? CONFIG.forceStrategy : ChangeDetectionStrategy.OnPush;
-// const cd = ChangeDetectionStrategy.Default;
+// const cd = CONFIG.forceStrategy != undefined ? CONFIG.forceStrategy : ChangeDetectionStrategy.OnPush;
+const cd = ChangeDetectionStrategy.OnPush;
 const cdStr = getCDStr(cd);
 @Component({
   selector: 'app-child2-table2',
@@ -35,7 +36,7 @@ const cdStr = getCDStr(cd);
           </table>
         </div>
 
-      <button class="btn btn-primary" (click)="handleClick()">Test</button>
+      <button class="btn btn-primary" (click)="handleClick()">{{loading ? 'Loading...' : 'Test'}}</button>
     </div>
     {{check()}}
   `,
@@ -45,6 +46,8 @@ export class Child2Table2Component implements OnChanges, OnInit, DoCheck, AfterC
   name = 'Child2_Table2';
   data: any[] = [];
   loading = false;
+
+  constructor(private http: HttpClient, private cd: ChangeDetectorRef) {}
 
   ngOnChanges(changes: SimpleChanges) {
     if (CONFIG.ngOnChanges) {
@@ -100,8 +103,17 @@ export class Child2Table2Component implements OnChanges, OnInit, DoCheck, AfterC
 
     this.loading = true;
 
-    // use httpclient to get data from https://northwind.vercel.app/api/categories
-
+    this.http.get<any[]>('https://northwind.vercel.app/api/categories').subscribe({
+      next: (data) => {
+        this.data = data;
+        this.loading = false;
+        this.cd.markForCheck();
+      },
+      error: (err) => {
+        console.error(err);
+        this.loading = false;
+      }
+    });
   }
 
   check() {

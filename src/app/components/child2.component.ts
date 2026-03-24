@@ -18,7 +18,7 @@ const cdStr = getCDStr(cd);
     <!-- <hr>
     <app-child2-hoang></app-child2-hoang> -->
     <hr>
-    <app-child2-table></app-child2-table>
+    <app-child2-table2></app-child2-table2>
 
     {{check()}}
   `,
