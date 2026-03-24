@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, OnChanges, OnInit, DoCheck, AfterCo
 import { CONFIG, getCDStr } from '../helpers/config';
 import { log, log3 } from '../helpers/log.helper';
 import { DATA } from '../helpers/fakeData';
-const cd = CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
+const cd = CONFIG.forceStrategy != undefined ? CONFIG.forceStrategy : ChangeDetectionStrategy.OnPush;
 // const cd = ChangeDetectionStrategy.Default;
 const cdStr = getCDStr(cd);
 @Component({

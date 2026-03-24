@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy } from "@angular/core";
 
-export const CONFIG: any = {
-  forceStrategy: ChangeDetectionStrategy.Default,
+export const CONFIG: { forceStrategy?: ChangeDetectionStrategy; ngOnChanges?: boolean; ngOnInit?: boolean; ngDoCheck?: boolean; ngAfterContentInit?: boolean; ngAfterContentChecked?: boolean; ngAfterViewInit?: boolean; ngAfterViewChecked?: boolean; ngOnDestroy?: boolean; check?: boolean } = {
+  // forceStrategy: ChangeDetectionStrategy.Default,
 
   // Lifecycle hook logging toggles
   // ngOnChanges: true,
 //   ngOnInit: true,
   ngDoCheck: true,
   // ngAfterContentInit: true,
-  // ngAfterContentChecked: true,
+  ngAfterContentChecked: true,
   // ngAfterViewInit: true,
   ngAfterViewChecked: true,
   // ngOnDestroy: true,

@@ -12,7 +12,7 @@ export interface DataItem {
   salary: number;
 }
 
-export const DATA: DataItem[] = Array.from({ length: 300 }, (_, i) => ({
+export const DATA: DataItem[] = Array.from({ length: 2 }, (_, i) => ({
   id: i + 1,
   name: `User ${i + 1}`,
   email: `user${i + 1}@example.com`,

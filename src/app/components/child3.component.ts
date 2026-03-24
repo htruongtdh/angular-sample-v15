@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, OnChanges, OnInit, DoCheck, AfterCo
 import { CONFIG, getCDStr } from '../helpers/config';
 import { log, log3 } from '../helpers/log.helper';
 
-const cd = CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
+const cd = CONFIG.forceStrategy != undefined ? CONFIG.forceStrategy : ChangeDetectionStrategy.OnPush;
 const cdStr = getCDStr(cd);
 
 // Child: Tự xử lý mọi thứ

@@ -3,7 +3,7 @@ import { DATA } from '../helpers/fakeData';
 import { CONFIG, getCDStr } from '../helpers/config';
 import { log, log3 } from '../helpers/log.helper';
 
-const cd = CONFIG.forceStrategy || ChangeDetectionStrategy.OnPush;
+const cd = CONFIG.forceStrategy != undefined ? CONFIG.forceStrategy : ChangeDetectionStrategy.OnPush;
 // const cd = ChangeDetectionStrategy.OnPush;
 const cdStr = getCDStr(cd);
 
@@ -15,10 +15,10 @@ const cdStr = getCDStr(cd);
       <button class="btn btn-primary" (click)="handleClick()">Test</button> |
       <button class="btn btn-primary" (click)="addItem()">Add Item</button>
   </div>
+    <!-- <hr>
+    <app-child2-hoang></app-child2-hoang> -->
     <hr>
-    <app-child2-hoang></app-child2-hoang>
-    <hr>
-    <app-child2-table [data]="data"></app-child2-table>
+    <app-child2-table></app-child2-table>
 
     {{check()}}
   `,
